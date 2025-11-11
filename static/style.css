@@ -1,0 +1,172 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e6f0ff; /* Light Blue Background */
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    width: 95%;
+    max-width: 1000px;
+    background: #ffffff;
+    margin: 32px auto;
+    padding: 20px 24px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+header {
+    border-bottom: 2px solid #800000; /* Aksen Merah Tua */
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+header h1 { 
+    margin: 0 0 8px; 
+    color: #004080; /* Biru Tua */
+}
+
+/* Navigasi */
+nav a {
+    display: inline-block;
+    padding: 8px 14px;
+    margin-right: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #004080; /* Biru Tua */
+    border: 1px solid #004080;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover { 
+    color: #fff; 
+    background-color: #004080; 
+}
+
+/* Form Styling */
+input, textarea {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #c9d2e0;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.form-box, .form-inline {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+
+.form-inline { 
+    flex-direction: row; 
+    align-items: center; 
+}
+
+/* Button Styling (btn) */
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: #007bff; /* Biru Standar */
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover { 
+    background-color: #0056b3; 
+}
+
+.btn.primary {
+    background-color: #004080; /* Biru Tua */
+}
+
+.btn.primary:hover {
+    background-color: #002d5a;
+}
+
+.btn.danger { 
+    background: #800000; /* Merah Tua */
+}
+
+.btn.danger:hover { 
+    background: #5a0000; 
+}
+
+/* Table Styling */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.table th, .table td {
+    border: 1px solid #e2e8f0;
+    padding: 12px;
+    text-align: left;
+}
+
+.table th { 
+    background: #f1f5fb; 
+    color: #004080; /* Biru Tua */
+}
+
+/* Flash Messages */
+.flash-area { margin: 8px 0 12px; }
+.flash {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.flash.success { 
+    background: #e6ffed; 
+    color: #057a37; 
+    border: 1px solid #baf2c2; 
+}
+
+.flash.error { 
+    background: #ffecec; 
+    color: #a94442; 
+    border: 1px solid #f5c6c6; 
+}
+
+/* Login Page Specific */
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #004080, #800000); /* Gradient Biru Tua ke Merah Tua */
+}
+
+.login-box {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    width: 350px;
+    text-align: center;
+    color: #333;
+}
+
+.login-box h1 {
+    color: #004080;
+}
+
+.login-box label {
+    text-align: left;
+    font-size: 14px;
+    color: #555;
+    margin-top: 10px;
+}

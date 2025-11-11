@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div style="text-align: center; padding: 50px 0;">
+        <h2>Selamat Datang di Sistem Manajemen Data Mahasiswa</h2>
+        {% if g.user %}
+            <p style="font-size: 1.2rem;">Anda masuk sebagai {{ g.user.nama }}.</p>
+            <p>Silakan kelola data melalui menu Data Mahasiswa.</p>
+        {% else %}
+            <p style="font-size: 1.2rem;">Silakan Login atau Register untuk mengelola data mahasiswa.</p>
+            <a href="{{ url_for('login') }}" class="btn primary" style="margin-right: 10px;">Login</a>
+            <a href="{{ url_for('register') }}" class="btn">Register</a>
+        {% endif %}
+    </div>
+{% endblock %}

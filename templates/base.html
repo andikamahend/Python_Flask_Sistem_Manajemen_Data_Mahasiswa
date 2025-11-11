@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <title>{{ title or "Sistem Manajemen Data Mahasiswa (CRUD Flask)" }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>{{ title or "Sistem Manajemen Data Mahasiswa (CRUD Flask)" }}</h1>
+            <nav>
+                <a href="{{ url_for('beranda') }}">Beranda</a>
+                <a href="{{ url_for('profil') }}">Profil</a>
+                <a href="{{ url_for('list_mahasiswa') }}">Data Mahasiswa</a>
+                {% if g.user %}
+                    <a href="{{ url_for('logout') }}" class="btn danger">Logout ({{ g.user.nama }})</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn primary">Login</a>
+                {% endif %}
+            </nav>
+        </header>
+        <main>
+            <div class="flash-area">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+            
+            {% block content %}{% endblock %}
+        </main>
+        <footer style="margin-top:30px; font-size:.8rem; color:#666; text-align: center; border-top: 1px solid #ccc; padding-top: 10px;">
+            <p>UAS Pemrograman Python - Implementasi CRUD dengan Flask</p>
+        </footer>
+    </div>
+</body>
+</html>

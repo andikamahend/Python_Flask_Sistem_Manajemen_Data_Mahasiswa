@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div style="text-align: left; padding: 20px;">
+        <h2>Halaman Profil Pengguna</h2>
+        {% if user %}
+            <p><strong>Username:</strong> {{ session.get('username') }}</p>
+            <p><strong>Nama Lengkap:</strong> {{ user.nama }}</p>
+            <p>Status: Login Aktif</p>
+        {% else %}
+            <p class="flash error">Anda belum login.</p>
+        {% endif %}
+    </div>
+{% endblock %}

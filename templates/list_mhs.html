@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Daftar Mahasiswa</h2>
+
+    <form method="get" action="{{ url_for('list_mahasiswa') }}" class="form-inline" style="margin-bottom: 20px;">
+        <input type="text" name="q" placeholder="Cari NIM atau Nama Mahasiswa..." value="{{ q or '' }}" style="flex-grow: 1;">
+        <button class="btn primary" type="submit" style="white-space: nowrap;">Cari</button>
+        <a class="btn" href="{{ url_for('add_form') }}" style="white-space: nowrap;">Tambah Mahasiswa</a>
+    </form>
+
+    {% if mahasiswa %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>NIM</th>
+                    <th>Nama</th>
+                    <th>Program Studi</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mhs in mahasiswa %}
+                <tr>
+                    <td>{{ mhs.id }}</td>
+                    <td>{{ mhs.nim }}</td>
+                    <td>{{ mhs.nama }}</td>
+                    <td>{{ mhs.prodi }}</td>
+                    <td>
+                        <a class="btn" href="{{ url_for('edit_form', mhs_id=mhs.id) }}" style="margin-bottom: 5px;">Edit</a>
+                        
+                        <form method="post" action="{{ url_for('delete_item', mhs_id=mhs.id) }}" style="display: inline; margin-left: 5px;" onsubmit="return confirm('Hapus data mahasiswa ini?')">
+                            <button class="btn danger" type="submit" style="margin-bottom: 5px;">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Tidak ada data mahasiswa. Silakan tambahkan data baru.</p>
+    {% endif %}
+{% endblock %}

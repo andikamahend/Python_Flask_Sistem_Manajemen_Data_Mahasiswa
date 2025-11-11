@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% if mode == "create" %}
+        {% set page_title = "Tambah Mahasiswa" %}
+        {% set action_url = url_for('add_submit') %}
+    {% else %}
+        {% set page_title = "Edit Mahasiswa" %}
+        {% set action_url = url_for('edit_submit', mhs_id=item.id) %}
+    {% endif %}
+
+    <h2>{{ page_title }}</h2>
+
+    <form method="POST" action="{{ action_url }}" class="form-box">
+        
+        <label>NIM (Nomor Induk Mahasiswa)</label>
+        <input type="text" name="nim" value="{{ item.nim if item else ''}}" required>
+        
+        <label>Nama Lengkap</label>
+        <input type="text" name="nama" value="{{ item.nama if item else ''}}" required>
+
+        <label>Program Studi</label>
+        <input type="text" name="prodi" value="{{ item.prodi if item else ''}}" required>
+
+        <div style="margin-top: 15px;">
+            <button class="btn primary" type="submit" style="margin-right: 10px;">Simpan</button>
+            <a class="btn" href="{{ url_for('list_mahasiswa') }}" style="background-color: #6c757d; color: white;">Batal</a>
+        </div>
+    </form>
+{% endblock %}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Pengguna</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-body">
+    <div class="login-box">
+        <h1>Login Aplikasi</h1>
+        <div class="flash-area">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <form action="{{ url_for('login') }}" method="post" class="form-box">
+            <label>Username:</label>
+            <input type="text" name="username" placeholder="Masukkan Username" required>
+
+            <label>Password:</label>
+            <input type="password" name="password" placeholder="Masukkan Password" required>
+
+            <button type="submit" class="btn primary">Login</button>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: #555;">Belum punya akun? <a href="{{ url_for('register') }}" style="color: #800000; font-weight: bold;">Daftar di sini</a></p>
+        </form>
+    </div>
+</body>
+</html>
